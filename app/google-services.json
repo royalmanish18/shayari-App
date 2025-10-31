@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "559468152373",
+    "firebase_url": "https://signup-login-408cd-default-rtdb.firebaseio.com",
+    "project_id": "signup-login-408cd",
+    "storage_bucket": "signup-login-408cd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:559468152373:android:d81b039e439747a40c137c",
+        "android_client_info": {
+          "package_name": "com.example.signuplogin"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "559468152373-93ngh9k1tvl8mtk8j49od9m9hoihkmc8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.signuplogin",
+            "certificate_hash": "5eaf68f5bc4f02d644ded2cfb8109300e8d8e95e"
+          }
+        },
+        {
+          "client_id": "559468152373-parlnltnmruujl68srqib7lu7niad9mm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD_Nv-I65bbkosTfyCZ7Ba-OjwYvV19uqY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "559468152373-parlnltnmruujl68srqib7lu7niad9mm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
