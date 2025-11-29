@@ -7,11 +7,11 @@
         <deviceKey>
           <Key>
             <type value="VIRTUAL_DEVICE_PATH" />
-            <value value="C:\Users\Manish Kumar\.android\avd\Galaxy_Note_20_Ultra_API_30.avd" />
+            <value value="C:\Users\Manish Kumar\.android\avd\Pixel_3_XL_API_33.avd" />
           </Key>
         </deviceKey>
       </Target>
     </targetSelectedWithDropDown>
-    <timeTargetWasSelectedWithDropDown value="2025-10-13T11:58:31.571282400Z" />
+    <timeTargetWasSelectedWithDropDown value="2025-11-08T02:57:13.546821300Z" />
   </component>
 </project>

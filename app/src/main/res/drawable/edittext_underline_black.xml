@@ -1,0 +1,24 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Transparent background -->
+    <solid android:color="@android:color/transparent" />
+
+    <!-- सिर्फ नीचे black line -->
+    <size android:height="1dp" />
+    <stroke
+        android:width="0dp"
+        android:color="@android:color/transparent" />
+    <padding android:bottom="1dp" />
+
+    <!-- नीचे की लाइन -->
+    <layer-list>
+        <item
+            android:bottom="0dp">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/black" />
+                <size android:height="2dp" />
+            </shape>
+        </item>
+    </layer-list>
+</shape>

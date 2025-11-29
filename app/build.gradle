@@ -1,47 +1,96 @@
 plugins {
+    // Android application plugin
     id 'com.android.application'
+
+    // Kotlin Android plugin, version 1.8.22
     id 'org.jetbrains.kotlin.android' version '1.8.22'
+
+    // Google services plugin (Firebase aur Google APIs ke liye)
     id 'com.google.gms.google-services'
-
-
 }
 
 android {
+    // App ka namespace
     namespace 'com.example.signuplogin'
+
+    // Compile SDK version
     compileSdk 34
 
     defaultConfig {
+        // App ka package name
         applicationId "com.example.signuplogin"
-        minSdk 26
+
+        // Minimum SDK version
+        minSdk 21
+
+        // Target SDK version
         targetSdk 34
+
+        // App version code
         versionCode 1
+
+        // App version name
         versionName "1.0"
+
+        // Instrumentation test runner
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
+            // Minification (code shrink / obfuscation) disable
             minifyEnabled false
+
+            // Proguard configuration files
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
+
     compileOptions {
+        // Java version compatibility
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    buildFeatures {
+        // Enable view binding (UI elements ko direct type-safe access ke liye)
+        viewBinding true
     }
 }
 
 dependencies {
+    // AppCompat library (basic Android UI support)
     implementation 'androidx.appcompat:appcompat:1.2.0'
+
+    // Material Design components
     implementation 'com.google.android.material:material:1.3.0'
+
+    // ConstraintLayout for flexible layouts
     implementation 'androidx.constraintlayout:constraintlayout:2.0.4'
+
+    // Firebase Realtime Database
     implementation 'com.google.firebase:firebase-database:20.0.4'
+
+    // Google Sign-In / Auth
     implementation 'com.google.android.gms:play-services-auth:20.6.0'
+
+    // Unit testing library (JUnit)
     testImplementation 'junit:junit:4.+'
+
+    // Android instrumentation testing
     androidTestImplementation 'androidx.test.ext:junit:1.1.2'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
+
+    // Activity components (modern Android activity lifecycle)
     implementation 'androidx.activity:activity:1.8.0'
 
+    // RecyclerView for displaying lists
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
 
+    // Glide for image loading and caching
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+
+    // Glide annotation processor (required for Glide generated code)
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0'
 
 }

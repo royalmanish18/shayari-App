@@ -8,6 +8,11 @@
         android:checkableBehavior="single">
 
         <item
+            android:id="@+id/nav_edit"
+            android:icon="@drawable/nav_edit"
+            android:title="Edit Profile"/>
+
+        <item
             android:id="@+id/nav_home"
             android:icon="@drawable/nav_home"
             android:title="Home"/>
@@ -17,12 +22,42 @@
             android:icon="@drawable/nav_photo"
             android:title="Photo"/>
 
-        <item
-            android:id="@+id/nav_status"
-            android:icon="@drawable/nav_video"
-            android:title="Status"/>
 
     </group>
+
+    <item
+        android:title="All Shayari ">
+        <menu>
+
+            <item
+                android:id="@+id/nav_romantic"
+                android:title="Romantic 💖"/>
+
+            <item
+                android:id="@+id/nav_funny"
+                android:title="Funny 😂"/>
+            <item
+                android:id="@+id/nav_sad"
+                android:title="Sad 💔"/>
+
+            <item
+                android:id="@+id/nav_friend"
+                android:title="Friend 👬"/>
+            <item
+                android:id="@+id/nav_attitude"
+                android:title="Attitude 😎"/>
+
+            <item
+                android:title="Motivation 🔥"
+                android:id="@+id/nav_motivation"/>
+            <item
+                android:id="@+id/nav_love"
+                android:title="Love ❤️"/>
+
+        </menu>
+
+    </item>
+
     <item
         android:title="">
 
@@ -37,6 +72,10 @@
                 android:id="@+id/nav_about"
                 android:icon="@drawable/nav_about"
                 android:title="About Us"/>
+            <item
+                android:id="@+id/nav_privacy"
+                android:icon="@drawable/nav_privacy"
+                android:title="Privacy"/>
             <item
                 android:id="@+id/nav_logout"
                 android:icon="@drawable/nav_logout"

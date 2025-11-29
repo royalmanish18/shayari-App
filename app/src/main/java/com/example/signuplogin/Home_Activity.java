@@ -23,6 +23,11 @@ import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.tabs.TabLayout;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 public class Home_Activity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
 
@@ -30,19 +35,21 @@ public class Home_Activity extends AppCompatActivity implements NavigationView.O
     ViewPager2 viewPager2;
     ViewPagerAdapter vpAdapter;
 
-    // Drawer
     DrawerLayout drawerLayout;
-
-    // Internet check
     private boolean isInternetDialogShown = false;
     private Handler handler = new Handler();
     private Runnable internetCheckRunnable;
+
+    private String userId; // 🔑 Firebase userId
 
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
+
+        // 🔑 Load userId from SharedPreferences
+        userId = getSharedPreferences("UserSession", MODE_PRIVATE).getString("userId", null);
 
         // Tabs setup
         tabLayout = findViewById(R.id.tabLayout);
@@ -52,14 +59,12 @@ public class Home_Activity extends AppCompatActivity implements NavigationView.O
 
         tabLayout.addTab(tabLayout.newTab().setText("Home"));
         tabLayout.addTab(tabLayout.newTab().setText("Photo"));
-        tabLayout.addTab(tabLayout.newTab().setText("Status"));
 
         tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             @Override
             public void onTabSelected(TabLayout.Tab tab) {
                 viewPager2.setCurrentItem(tab.getPosition());
             }
-
             @Override
             public void onTabUnselected(TabLayout.Tab tab) {}
             @Override
@@ -86,8 +91,11 @@ public class Home_Activity extends AppCompatActivity implements NavigationView.O
         drawerLayout.addDrawerListener(toggle);
         toggle.syncState();
 
-        // Drawer Header Name
+        // 🔑 Update drawer header name
         updateDrawerName();
+
+        // 🔥 Listen for Firebase name changes
+        listenForNameChanges();
 
         // Internet check setup
         setupInternetCheck();
@@ -105,6 +113,7 @@ public class Home_Activity extends AppCompatActivity implements NavigationView.O
         handler.removeCallbacks(internetCheckRunnable);
     }
 
+    // 🔑 Update drawer name from SharedPreferences
     private void updateDrawerName() {
         NavigationView navigationView = findViewById(R.id.nav_view);
         View header = navigationView.getHeaderView(0);
@@ -115,6 +124,34 @@ public class Home_Activity extends AppCompatActivity implements NavigationView.O
         navName.setText(name);
     }
 
+    // 🔥 Listen for name changes in Firebase and update SharedPreferences & drawer
+    private void listenForNameChanges() {
+        if (userId == null) return;
+
+        DatabaseReference ref = FirebaseDatabase.getInstance()
+                .getReference("users").child(userId).child("name");
+
+        ref.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (snapshot.getValue() != null) {
+                    String updatedName = snapshot.getValue(String.class);
+                    // Update SharedPreferences
+                    getSharedPreferences("UserSession", MODE_PRIVATE).edit()
+                            .putString("name", updatedName)
+                            .apply();
+                    // Update drawer
+                    updateDrawerName();
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Toast.makeText(Home_Activity.this, "Failed to load name", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
@@ -122,14 +159,40 @@ public class Home_Activity extends AppCompatActivity implements NavigationView.O
             viewPager2.setCurrentItem(0);
         } else if (id == R.id.nav_photo) {
             viewPager2.setCurrentItem(1);
-        } else if (id == R.id.nav_status) {
-            viewPager2.setCurrentItem(2);
         } else if (id == R.id.nav_share) {
             shareApp();
         } else if (id == R.id.nav_about) {
-            showAboutDialog();
+            startActivity(new Intent(this, about_activity.class));
+            finish();
+        } else if (id == R.id.nav_edit) {
+            startActivity(new Intent(this, EditProfileActivity.class));
+            finish();
+        } else if (id == R.id.nav_privacy) {
+            startActivity(new Intent(this, activity_privacy_policy.class));
+            finish();
         } else if (id == R.id.nav_logout) {
             logoutUser();
+        } else if (id == R.id.nav_romantic) {
+            startActivity(new Intent(this, romantic_activity.class));
+            finish();
+        } else if (id == R.id.nav_funny) {
+            startActivity(new Intent(this, activity_funny.class));
+            finish();
+        } else if (id == R.id.nav_sad) {
+            startActivity(new Intent(this, activity_sad.class));
+            finish();
+        } else if (id == R.id.nav_friend) {
+            startActivity(new Intent(this, activity_friend.class));
+            finish();
+        } else if (id == R.id.nav_attitude) {
+            startActivity(new Intent(this, activity_attitude.class));
+            finish();
+        } else if (id == R.id.nav_love) {
+            startActivity(new Intent(this, activity_love.class));
+            finish();
+        } else if (id == R.id.nav_motivation) {
+            startActivity(new Intent(this, activity_motivation.class));
+            finish();
         }
         drawerLayout.closeDrawer(GravityCompat.START);
         return true;
@@ -188,38 +251,26 @@ public class Home_Activity extends AppCompatActivity implements NavigationView.O
                     startActivity(new Intent(android.provider.Settings.ACTION_WIFI_SETTINGS));
                     isInternetDialogShown = false;
                 })
-                .setNegativeButton("Retry", (dialog, which) -> isInternetDialogShown = false)
+                .setNegativeButton("Retry", (dialog, which) -> {
+                    if (!isInternetAvailable()) {
+                        showPersistentInternetDialog();
+                    } else {
+                        isInternetDialogShown = false;
+                    }
+                })
                 .show();
     }
 
-    // Share app method
     private void shareApp() {
         try {
             Intent shareIntent = new Intent(Intent.ACTION_SEND);
             shareIntent.setType("text/plain");
             String shareBody = "Check out this amazing Shayari app! ❤️\nDownload here: https://play.google.com/store/apps/details?id=" + getPackageName();
-            String shareSubject = "Shayari App";
-            shareIntent.putExtra(Intent.EXTRA_SUBJECT, shareSubject);
+            shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Shayari App");
             shareIntent.putExtra(Intent.EXTRA_TEXT, shareBody);
             startActivity(Intent.createChooser(shareIntent, "Share via"));
         } catch (Exception e) {
             Toast.makeText(this, "Error while sharing app", Toast.LENGTH_SHORT).show();
         }
-    }
-
-    // About dialog
-    private void showAboutDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("About Shayari App 💖");
-        builder.setMessage(
-                "Welcome to Shayari App! ✨\n\n" +
-                        "Features:\n" +
-                        "• Shayari (Sad, Love, Motivational) 📝\n" +
-                        "• Beautiful Photos 📷\n" +
-                        "• Status updates for WhatsApp/Instagram 💬\n\n" +
-                        "Enjoy sharing your favorite content with friends! 🎉"
-        );
-        builder.setPositiveButton("OK", (dialog, which) -> dialog.dismiss());
-        builder.show();
     }
 }

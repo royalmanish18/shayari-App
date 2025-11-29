@@ -29,18 +29,44 @@ import androidx.fragment.app.Fragment;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class PhotoFragment extends Fragment {
 
-    private final int[] photoResIds = {
-            R.drawable.one,
-            R.drawable.two,
-            R.drawable.three,
-            R.drawable.four,
-            R.drawable.five
-    };
-
     private static final int PERMISSION_REQUEST_CODE = 100;
+
+    private final int[] photoResIds = {
+            R.drawable.four, R.drawable.five, R.drawable.eight, R.drawable.nine,
+            R.drawable.ten, R.drawable.fourteen, R.drawable.fifteen, R.drawable.sixteen,
+            R.drawable.seventeen, R.drawable.eighteen, R.drawable.nineteen,
+            R.drawable.twenty, R.drawable.twentyone, R.drawable.twentytwo,
+            R.drawable.twentythree, R.drawable.twentyfive, R.drawable.twentysix,
+            R.drawable.twentynine, R.drawable.thirtyone, R.drawable.thirtytwo,
+            R.drawable.thirtythree, R.drawable.thirtyfour, R.drawable.thirtyfive,
+            R.drawable.thirtysix, R.drawable.thirtyseven, R.drawable.forty,
+            R.drawable.fortyone, R.drawable.fortytwo, R.drawable.fortythree,
+            R.drawable.fortyfour, R.drawable.fortyfive, R.drawable.fortysix,
+            R.drawable.fortyseven, R.drawable.fortyeight, R.drawable.fortynine,
+            R.drawable.fifty, R.drawable.fiftyone, R.drawable.fiftytwo,
+            R.drawable.fiftythree, R.drawable.fiftyfour, R.drawable.fiftyfive,
+            R.drawable.fiftysix, R.drawable.fiftyseven, R.drawable.fiftyeight,
+            R.drawable.fiftynine, R.drawable.sixty, R.drawable.sixtyone,
+            R.drawable.sixtytwo, R.drawable.sixtythree, R.drawable.sixtyfour,
+            R.drawable.sixtyfive, R.drawable.sixtysix, R.drawable.sixtyseven,
+            R.drawable.sixtyeight, R.drawable.sixtynine, R.drawable.seventy,
+            R.drawable.seventyone, R.drawable.seventytwo, R.drawable.seventythree,
+            R.drawable.seventyfour, R.drawable.seventyfive, R.drawable.seventysix,
+            R.drawable.seventyseven, R.drawable.seventyeight, R.drawable.seventynine,
+            R.drawable.eighty, R.drawable.eightyone, R.drawable.eightytwo,
+            R.drawable.eightythree, R.drawable.eightyfour, R.drawable.eightyfive,
+            R.drawable.eightysix, R.drawable.eightyseven, R.drawable.eightyeight,
+            R.drawable.eightynine, R.drawable.ninety, R.drawable.ninetyone,
+            R.drawable.ninetytwo, R.drawable.ninetythree, R.drawable.ninetyfour,
+            R.drawable.ninetyfive, R.drawable.ninetysix, R.drawable.ninetyseven,
+            R.drawable.ninetyeight, R.drawable.ninetynine, R.drawable.hundred
+    };
 
     @Nullable
     @Override
@@ -51,7 +77,11 @@ public class PhotoFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_photo, container, false);
         LinearLayout photoContainer = view.findViewById(R.id.photoContainer);
 
-        for (int resId : photoResIds) {
+        List<Integer> shuffledPhotos = new ArrayList<>();
+        for (int id : photoResIds) shuffledPhotos.add(id);
+        Collections.shuffle(shuffledPhotos);
+
+        for (int resId : shuffledPhotos) {
             View itemView = inflater.inflate(R.layout.photo_item, photoContainer, false);
             ImageView imageView = itemView.findViewById(R.id.imageView);
             Button shareBtn = itemView.findViewById(R.id.shareBtn);
@@ -59,13 +89,12 @@ public class PhotoFragment extends Fragment {
 
             imageView.setImageResource(resId);
 
-            // 📤 Share
             shareBtn.setOnClickListener(v -> sharePhoto(resId));
 
-            // 💾 Save
             saveBtn.setOnClickListener(v -> {
                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-                    if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                    if (ContextCompat.checkSelfPermission(requireContext(),
+                            Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
                         requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, PERMISSION_REQUEST_CODE);
                     } else {
                         savePhotoToGallery(resId);
@@ -81,18 +110,7 @@ public class PhotoFragment extends Fragment {
         return view;
     }
 
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == PERMISSION_REQUEST_CODE) {
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                Toast.makeText(requireContext(), "Permission granted. Try saving again!", Toast.LENGTH_SHORT).show();
-            } else {
-                Toast.makeText(requireContext(), "Storage permission denied!", Toast.LENGTH_SHORT).show();
-            }
-        }
-    }
-
+    // Save photo
     private void savePhotoToGallery(int resId) {
         try {
             Bitmap bitmap = BitmapFactory.decodeResource(getResources(), resId);
@@ -110,53 +128,53 @@ public class PhotoFragment extends Fragment {
                     try (OutputStream outputStream = resolver.openOutputStream(uri)) {
                         bitmap.compress(Bitmap.CompressFormat.JPEG, 100, outputStream);
                     }
-                    Toast.makeText(requireContext(), "✅ Photo saved to Shayari App", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(requireContext(), "✅ Saved to Shayari App folder", Toast.LENGTH_SHORT).show();
                 }
             } else {
                 File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Shayari App");
                 if (!dir.exists()) dir.mkdirs();
                 File file = new File(dir, fileName);
-
                 try (FileOutputStream fos = new FileOutputStream(file)) {
                     bitmap.compress(Bitmap.CompressFormat.JPEG, 100, fos);
                 }
-
                 requireContext().sendBroadcast(new Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE, Uri.fromFile(file)));
-                Toast.makeText(requireContext(), "✅ Photo saved to Gallery", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), "✅ Saved to Gallery", Toast.LENGTH_SHORT).show();
             }
-
         } catch (Exception e) {
             e.printStackTrace();
             Toast.makeText(requireContext(), "❌ Error saving photo", Toast.LENGTH_SHORT).show();
         }
     }
 
+    // ✅ Fixed sharePhoto method (fully working)
     private void sharePhoto(int resId) {
         try {
             Bitmap bitmap = BitmapFactory.decodeResource(getResources(), resId);
+
             File cacheDir = new File(requireContext().getCacheDir(), "shared_images");
             if (!cacheDir.exists()) cacheDir.mkdirs();
 
-            File file = new File(cacheDir, "shared_" + System.currentTimeMillis() + ".jpg");
-            try (FileOutputStream fos = new FileOutputStream(file)) {
-                bitmap.compress(Bitmap.CompressFormat.JPEG, 100, fos);
-            }
+            File file = new File(cacheDir, "photo_" + System.currentTimeMillis() + ".jpg");
+            FileOutputStream fos = new FileOutputStream(file);
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, fos);
+            fos.flush();
+            fos.close();
 
             Uri uri = FileProvider.getUriForFile(
                     requireContext(),
-                    requireContext().getPackageName() + ".provider",
+                    requireContext().getPackageName() + ".fileprovider",  // 🔥 must be .fileprovider
                     file
             );
 
             Intent shareIntent = new Intent(Intent.ACTION_SEND);
-            shareIntent.setType("image/*");
+            shareIntent.setType("image/jpeg");
             shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
             shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 
-            startActivity(Intent.createChooser(shareIntent, "Share Photo"));
+            startActivity(Intent.createChooser(shareIntent, "Share via"));
         } catch (Exception e) {
             e.printStackTrace();
-            Toast.makeText(requireContext(), "❌ Error sharing photo", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "❌ Error sharing image", Toast.LENGTH_SHORT).show();
         }
     }
 }

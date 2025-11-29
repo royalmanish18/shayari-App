@@ -7,9 +7,11 @@ import androidx.viewpager2.adapter.FragmentStateAdapter;
 
 public class ViewPagerAdapter extends FragmentStateAdapter {
 
+
     public ViewPagerAdapter(@NonNull FragmentActivity fragmentActivity) {
         super(fragmentActivity);
     }
+
 
     @NonNull
     @Override
@@ -19,8 +21,6 @@ public class ViewPagerAdapter extends FragmentStateAdapter {
                 return new HomeFragment();  // पहला tab
             case 1:
                 return new PhotoFragment(); // दूसरा tab
-            case 2:
-                return new StatusFragment(); // तीसरा tab
             default:
                 return new HomeFragment();
         }
@@ -28,6 +28,6 @@ public class ViewPagerAdapter extends FragmentStateAdapter {
 
     @Override
     public int getItemCount() {
-        return 3; // तीन tabs
+        return 2; // तीन tabs
     }
 }

@@ -2,6 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/white"
     android:padding="16dp">
 
     <LinearLayout
@@ -9,51 +10,142 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- Title bar -->
+        <LinearLayout
+            android:id="@+id/titleBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/backArrow"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_back_arrow"
+                android:contentDescription="Back"
+                android:background="@null"
+                android:padding="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Edit Profile"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:textColor="@android:color/holo_red_dark" />
+        </LinearLayout>
+
+        <!-- Profile image -->
+        <ImageView
+            android:id="@+id/profileImage"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@drawable/akwhitelogo"
+            android:contentDescription="Profile Image"
+            android:scaleType="centerCrop"
+            android:layout_gravity="center"
+            android:layout_marginTop="16dp"
+            android:padding="2dp"/>
+
         <!-- Name -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Name"
+            android:textStyle="bold"
+            android:textColor="@color/black"
             android:textSize="16sp"
             android:layout_marginTop="16dp"/>
+
         <EditText
             android:id="@+id/editName"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="39dp"
+            android:background="@android:color/transparent"
             android:hint="Enter your name"
-            android:inputType="textPersonName"/>
+            android:inputType="textPersonName"
+            android:paddingBottom="4dp"
+            android:textColor="@color/black"
+            android:textColorHint="@color/black" />
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="@color/black" />
 
         <!-- Username -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Username"
+            android:textStyle="bold"
+            android:textColor="@color/black"
             android:textSize="16sp"
             android:layout_marginTop="16dp"/>
+
         <EditText
             android:id="@+id/editUsername"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="39dp"
+            android:textColor="@color/black"
+            android:textColorHint="@color/black"
             android:hint="Enter your username"
-            android:inputType="text"/>
+            android:background="@android:color/transparent"
+            android:inputType="text" />
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="@color/black" />
+
+        <!-- Email -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Email"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            android:layout_marginTop="16dp"/>
+
+        <EditText
+            android:id="@+id/editEmail"
+            android:layout_width="match_parent"
+            android:layout_height="39dp"
+            android:textColor="@color/black"
+            android:textColorHint="@color/black"
+            android:hint="Enter your email"
+            android:background="@android:color/transparent"
+            android:inputType="textEmailAddress"/>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="@color/black" />
 
         <!-- Password -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Password"
+            android:textStyle="bold"
+            android:textColor="@color/black"
             android:textSize="16sp"
             android:layout_marginTop="16dp"/>
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
             <EditText
                 android:id="@+id/editPassword"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="39dp"
                 android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:textColor="@color/black"
+                android:textColorHint="@color/black"
                 android:hint="Enter your password"
                 android:inputType="textPassword"/>
 
@@ -61,17 +153,24 @@
                 android:id="@+id/togglePassword"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
+                android:layout_marginStart="8dp"
                 android:src="@drawable/ic_visibility_off"
                 android:contentDescription="Toggle Password"/>
         </LinearLayout>
+
+        <!-- नीचे black line -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="@color/black" />
 
         <!-- Save Button -->
         <Button
             android:id="@+id/saveButton"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Save"
-            android:layout_marginTop="24dp"/>
+            android:layout_height="45dp"
+            android:layout_marginTop="24dp"
+            android:background="@color/lavender"
+            android:text="Save" />
     </LinearLayout>
-
 </ScrollView>
